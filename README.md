@@ -1,7 +1,6 @@
 # youtube-blocker
 
-子供に変なイントネーションの自動音声動画を見せないための、YouTube用ユーザースクリプト。
-チャンネル・動画・キーワード単位のブラックリストで非表示にする。
+YouTubeの動画をチャンネル・動画・キーワード単位のブラックリストで非表示にするユーザースクリプト。
 
 公式アプリではなくブラウザでYouTubeを見る前提。iPhone / iPad の Safari
 （[Userscripts](https://apps.apple.com/us/app/userscripts/id1463298887) 拡張）での利用を想定しているが、
@@ -15,11 +14,10 @@ Tampermonkey 等の一般的なユーザースクリプトマネージャでも�
 - **チャンネルブロック**: 動画カード右上の ⊘ から「このチャンネルをブロック」。
   @ハンドル・チャンネルID・チャンネル名のいずれでも照合する
 - **動画ブロック**: 同じく ⊘ から動画単位でブロック
-- **キーワードブロック**: タイトル＋チャンネル名への部分一致。
-  初期値は ゆっくり / 合成音声 / 自動音声 / 読み上げ / VOICEVOX / AIボイス（編集・削除可）
+- **キーワードブロック**: タイトル＋チャンネル名への部分一致
 - **ブロック済み動画を開いたらトップへ戻す**: 直接URL・ミックスリスト・自動再生の次動画、
   いずれの経路でも再生ページで判定してトップページへリダイレクトする
-- **表示の抑制**（個別に ON/OFF 可、初期値は全て ON）
+- **表示の抑制**（個別に ON/OFF 可）
   - Shorts（棚・導線・カード）
   - 関連動画
   - コメント
@@ -36,7 +34,7 @@ Tampermonkey 等の一般的なユーザースクリプトマネージャでも�
 1. App Store で無料の [Userscripts](https://apps.apple.com/us/app/userscripts/id1463298887) を入れる
 2. Userscripts アプリを一度開く（保存先フォルダが自動で作られる）
 3. 設定 → Safari → 拡張機能 → Userscripts を ON にし、youtube.com で常時許可する
-4. [`youtube-auto-voice-blocker.user.js`](https://raw.githubusercontent.com/ediezindell/youtube-blocker/main/youtube-auto-voice-blocker.user.js)
+4. [`youtube-blocker.user.js`](https://raw.githubusercontent.com/ediezindell/youtube-blocker/main/youtube-blocker.user.js)
    をファイルAppに保存し、Userscripts の保存先フォルダへ移す
    - 保存先フォルダに同名スクリプトを複数置かないこと（二重実行・競合の原因になる）
 5. Safari で youtube.com を開き、左下に ⊘ ボタンが出れば動作している
@@ -62,17 +60,17 @@ Tampermonkey 等の一般的なユーザースクリプトマネージャでも�
   3. 同一オリジンの再生ページHTMLの取り直し
   - oEmbed への問い合わせは「どの動画のチャンネルか」を YouTube 自身に聞くもので、
     ブラックリスト自体が外部へ送られることはない
-- **ブラックリスト方式の限界**: 未登録の自動音声チャンネルが最初に表示されることは防げない。
+- **ブラックリスト方式の限界**: 未登録のチャンネルが最初に表示されることは防げない。
   見つけたら ⊘ で潰していく運用になる
 - YouTube 側の画面構造が変わると効かなくなることがある
 - 埋め込みプレイヤーや公式アプリ内の表示には効かない
 
 ## 開発
 
-ビルドなし。`youtube-auto-voice-blocker.user.js` 単体が成果物。
+ビルドなし。`youtube-blocker.user.js` 単体が成果物。
 
 ```sh
-node --check youtube-auto-voice-blocker.user.js
+node --check youtube-blocker.user.js
 ```
 
 判定ロジックの一部（入れ子 renderer は外側だけ処理する、カード／タイトルセレクタ）は
